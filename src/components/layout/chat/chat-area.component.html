@@ -1,0 +1,246 @@
+<div class="flex flex-col h-full bg-white">
+      <!-- Channel Header -->
+      <div class="px-5 h-[49px] flex items-center justify-between border-b border-slack-border shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="text-slack-text-secondary font-medium">#</span>
+          <span class="font-bold text-slack-lg text-slack-text">general</span>
+          <button class="text-slack-text-secondary hover:text-slack-text transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0
+                       00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0
+                       00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1
+                       1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1
+                       1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0
+                       00.951-.69l1.519-4.674z"/>
+            </svg>
+          </button>
+          <span class="text-slack-text-secondary text-slack-sm ml-2 hidden sm:inline">
+            Company-wide announcements and work-based matters
+          </span>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <button class="flex items-center gap-1.5 text-slack-text-secondary hover:text-slack-text
+                         transition-colors text-slack-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0
+                       0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+            24
+          </button>
+          <button class="text-slack-text-secondary hover:text-slack-text transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Messages Area -->
+      <div class="flex-1 overflow-y-auto px-5 py-4">
+        <!-- Date Divider -->
+        <div class="flex items-center gap-3 my-4">
+          <div class="flex-1 h-px bg-slack-border"></div>
+          <span class="text-slack-text-secondary text-slack-sm font-bold px-3 py-1
+                       border border-slack-border rounded-full bg-white">
+            Thursday, April 17th
+          </span>
+          <div class="flex-1 h-px bg-slack-border"></div>
+        </div>
+
+        <!-- Messages -->
+        @for (msg of messages; track msg.id) {
+          <div class="flex gap-2.5 py-1.5 px-2 -mx-2 rounded-lg
+                      hover:bg-slack-bg-hover transition-colors group relative">
+            <!-- Avatar -->
+            <div class="w-9 h-9 rounded-md flex items-center justify-center text-white
+                        text-sm font-bold shrink-0 mt-0.5"
+                 [style.background]="msg.avatarColor">
+              {{ msg.avatar }}
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <!-- Name + Time -->
+              <div class="flex items-baseline gap-2">
+                <span class="font-bold text-slack-base text-slack-text hover:underline cursor-pointer">
+                  {{ msg.user }}
+                </span>
+                <span class="text-slack-xs text-slack-text-tertiary">
+                  {{ msg.time }}
+                </span>
+              </div>
+
+              <!-- Text -->
+              <p class="text-slack-base text-slack-text leading-[1.46] mt-0.5">
+                {{ msg.text }}
+              </p>
+
+              <!-- Reactions -->
+              @if (msg.reactions) {
+                <div class="flex gap-1 mt-1">
+                  @for (reaction of msg.reactions; track reaction.emoji) {
+                    <button class="flex items-center gap-1 px-1.5 py-0.5 rounded-md
+                                   border border-slack-border-light bg-white
+                                   hover:border-slack-blue hover:bg-blue-50 transition-colors
+                                   text-slack-sm">
+                      <span>{{ reaction.emoji }}</span>
+                      <span class="text-slack-xs text-slack-text-secondary">{{ reaction.count }}</span>
+                    </button>
+                  }
+                  <button class="w-6 h-6 flex items-center justify-center rounded-md
+                                 border border-slack-border-light bg-white
+                                 hover:border-slack-blue hover:bg-blue-50 transition-colors
+                                 opacity-0 group-hover:opacity-100">
+                    <svg class="w-3.5 h-3.5 text-slack-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                  </button>
+                </div>
+              }
+            </div>
+
+            <!-- Hover Actions -->
+            <div class="absolute top-0 right-2 opacity-0 group-hover:opacity-100
+                        flex items-center gap-1 bg-white border border-slack-border
+                        rounded-md shadow-sm px-1 py-0.5 -translate-y-2">
+              <button class="p-1 hover:bg-slack-bg-hover rounded transition-colors">
+                <svg class="w-3.5 h-3.5 text-slack-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </button>
+              <button class="p-1 hover:bg-slack-bg-hover rounded transition-colors">
+                <svg class="w-3.5 h-3.5 text-slack-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0
+                           01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                </svg>
+              </button>
+              <button class="p-1 hover:bg-slack-bg-hover rounded transition-colors">
+                <svg class="w-3.5 h-3.5 text-slack-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                </svg>
+              </button>
+              <div class="w-px h-4 bg-slack-border mx-0.5"></div>
+              <button class="p-1 hover:bg-slack-bg-hover rounded transition-colors">
+                <svg class="w-3.5 h-3.5 text-slack-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Message Composer -->
+      <div class="px-5 pb-6 pt-2 border-t border-slack-border shrink-0">
+        <div class="border border-slack-border rounded-lg overflow-hidden
+                    focus-within:border-slack-blue focus-within:shadow-sm transition-all">
+          <!-- Toolbar -->
+          <div class="flex items-center gap-1 px-3 py-1.5 border-b border-slack-border bg-slack-bg-hover/30">
+            <button class="p-1.5 hover:bg-white rounded transition-colors" title="Bold">
+              <svg class="w-4 h-4 text-slack-text-secondary" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M15.6 10.79c.97-.67 1.65-1.77 1.65-2.79 0-2.26-1.75-4-4-4H7v14h7.04c2.09 0 3.71-1.7
+                         3.71-3.79 0-1.52-.86-2.82-2.15-3.42zM10 6.5h3c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5
+                         1.5h-3v-3zm3.5 9H10v-3h3.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5z"/>
+              </svg>
+            </button>
+            <button class="p-1.5 hover:bg-white rounded transition-colors" title="Italic">
+              <svg class="w-4 h-4 text-slack-text-secondary" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M10 4v3h2.21l-3.42 8H6v3h8v-3h-2.21l3.42-8H18V4z"/>
+              </svg>
+            </button>
+            <button class="p-1.5 hover:bg-white rounded transition-colors" title="Strikethrough">
+              <svg class="w-4 h-4 text-slack-text-secondary" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M10 19h4v-3h-4v3zM5 4v3h5v3h4V7h5V4H5zM3 14h18v-2H3v2z"/>
+              </svg>
+            </button>
+            <div class="w-px h-4 bg-slack-border mx-1"></div>
+            <button class="p-1.5 hover:bg-white rounded transition-colors" title="Link">
+              <svg class="w-4 h-4 text-slack-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4
+                         4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+              </svg>
+            </button>
+            <button class="p-1.5 hover:bg-white rounded transition-colors" title="Ordered List">
+              <svg class="w-4 h-4 text-slack-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"/>
+              </svg>
+            </button>
+            <button class="p-1.5 hover:bg-white rounded transition-colors" title="Bullet List">
+              <svg class="w-4 h-4 text-slack-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M4 6h16M4 12h16M4 18h16"/>
+              </svg>
+            </button>
+            <button class="p-1.5 hover:bg-white rounded transition-colors" title="Code Block">
+              <svg class="w-4 h-4 text-slack-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Input Area -->
+          <div class="relative">
+            <textarea
+              [(ngModel)]="messageText"
+              (keydown.enter)="onEnter($event)"
+              placeholder="Message #general"
+              rows="1"
+              class="w-full px-3 py-2.5 text-slack-base text-slack-text resize-none
+                     focus:outline-none placeholder-slack-text-tertiary"
+              style="min-height: 42px; max-height: 200px;"
+            ></textarea>
+          </div>
+
+          <!-- Bottom Actions -->
+          <div class="flex items-center justify-between px-3 py-1.5 bg-slack-bg-hover/30">
+            <div class="flex items-center gap-1">
+              <button class="p-1.5 hover:bg-white rounded transition-colors" title="Attach">
+                <svg class="w-4 h-4 text-slack-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0
+                           00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
+                </svg>
+              </button>
+              <button class="p-1.5 hover:bg-white rounded transition-colors" title="Emoji">
+                <svg class="w-4 h-4 text-slack-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </button>
+              <button class="p-1.5 hover:bg-white rounded transition-colors" title="Mention">
+                <svg class="w-4 h-4 text-slack-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/>
+                </svg>
+              </button>
+            </div>
+
+            <button
+              (click)="sendMessage()"
+              [disabled]="!messageText.trim()"
+              class="px-3 py-1 rounded text-white text-slack-sm font-medium
+                     transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+              [class]="messageText.trim()
+                ? 'bg-slack-green hover:bg-slack-green/90'
+                : 'bg-slack-text-tertiary'"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>

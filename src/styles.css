@@ -1,0 +1,52 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+
+@theme {
+  --color-slack-aubergine: #3f0e40;
+  --color-slack-aubergine-dark: #350d36;
+  --color-slack-aubergine-lite: #522653;
+  --color-slack-hover: #350d36;
+  --color-slack-active: #1164a3;
+  --color-slack-sidebar-text: #cdb1cf;
+  --color-slack-green: #007a5a;
+  --color-slack-blue: #1264a3;
+  --color-slack-blue-dark: #0b4c8c;
+  --color-slack-red: #e01e5a;
+  --color-slack-orange: #e8912d;
+  --color-slack-text: #1d1c1d;
+  --color-slack-text-secondary: #616061;
+  --color-slack-text-tertiary: #868686;
+  --color-slack-border: #e8e8e8;
+  --color-slack-border-light: #ebebeb;
+  --color-slack-bg-hover: #f8f8f8;
+
+  --font-slack: 'Lato', 'Slack-Lato', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-slack);
+  -webkit-font-smoothing: antialiased;
+  color: var(--color-slack-text);
+}
+
+/* Thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+}
